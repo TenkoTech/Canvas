@@ -1,0 +1,388 @@
+{
+  "id": "tenko.canvas",
+  "name": "Canvas Tools",
+  "version": "0.8.2",
+  "description": "Customize your Canvas toolbar, right-click actions, card spacing, note sizes and connections.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {},
+  "contributes": {
+    "canvas": {
+      "widget": "tools",
+      "tools": [
+        "frame-all",
+        "frame-selection",
+        "zoom-in",
+        "zoom-out",
+        "actual-size",
+        "add-note",
+        "add-backdrop",
+        "undo",
+        "redo",
+        "clear-selection",
+        "arrange-row",
+        "arrange-column",
+        "arrange-grid",
+        "follow-left",
+        "follow-right",
+        "follow-up",
+        "follow-down",
+        "branch-left",
+        "branch-right",
+        "branch-up",
+        "branch-down"
+      ]
+    },
+    "widgets": [
+      {
+        "id": "tools",
+        "label": "Canvas Tools",
+        "icon": "layout",
+        "menus": [
+          "panel"
+        ],
+        "formFactors": [
+          "desktop"
+        ],
+        "size": {
+          "width": 320,
+          "height": 420
+        }
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "id": "layout",
+          "type": "select",
+          "label": "Tool layout",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "All tools"
+            },
+            {
+              "value": "navigate",
+              "label": "Navigation only"
+            },
+            {
+              "value": "edit-first",
+              "label": "Editing first"
+            },
+            {
+              "value": "arrange",
+              "label": "Arrange cards first"
+            },
+            {
+              "value": "outline",
+              "label": "Connected cards first"
+            }
+          ]
+        },
+        {
+          "id": "toolbar",
+          "type": "select",
+          "label": "Toolbar shortcuts",
+          "description": "Adaptive switches to selection tools when you select an item. The Canvas tools menu stays available in every mode.",
+          "default": "adaptive",
+          "options": [
+            {
+              "value": "adaptive",
+              "label": "Adaptive"
+            },
+            {
+              "value": "camera",
+              "label": "Always show zoom controls"
+            },
+            {
+              "value": "menu",
+              "label": "Menu only"
+            }
+          ]
+        },
+        {
+          "id": "context-menu",
+          "type": "boolean",
+          "label": "Show shortcuts on right-click",
+          "description": "Right-click empty space to add a note there, or a selected card to work with its connections.",
+          "default": true
+        },
+        {
+          "id": "context-layout",
+          "type": "select",
+          "label": "Right-click menu order",
+          "description": "Arranges the right-click menus of empty space, cards, backdrops and drawings. Compact leaves out the dividers. Delete and Canvas settings always stay.",
+          "default": "shortcuts",
+          "options": [
+            {
+              "value": "shortcuts",
+              "label": "Shortcuts first"
+            },
+            {
+              "value": "standard",
+              "label": "Standard actions first"
+            },
+            {
+              "value": "compact",
+              "label": "Compact"
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "type": "select",
+          "label": "Preferred direction for connections",
+          "description": "Puts this direction first and uses it for the branch and follow shortcuts.",
+          "default": "right",
+          "options": [
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "down",
+              "label": "Down"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "up",
+              "label": "Up"
+            }
+          ]
+        },
+        {
+          "id": "note-size",
+          "type": "select",
+          "label": "New note size",
+          "description": "Applies to notes added through Canvas Tools. Existing notes keep their size.",
+          "default": "standard",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small (280 × 180)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard (400 × 300)"
+            },
+            {
+              "value": "large",
+              "label": "Large (600 × 440)"
+            },
+            {
+              "value": "custom",
+              "label": "Custom dimensions"
+            }
+          ]
+        },
+        {
+          "id": "note-width",
+          "type": "number",
+          "label": "Custom note width",
+          "description": "Used when New note size is Custom dimensions. Measured in canvas units.",
+          "default": 400,
+          "min": 160,
+          "max": 2400,
+          "integer": true,
+          "step": 1
+        },
+        {
+          "id": "note-height",
+          "type": "number",
+          "label": "Custom note height",
+          "description": "Used when New note size is Custom dimensions. Measured in canvas units.",
+          "default": 300,
+          "min": 96,
+          "max": 1600,
+          "integer": true,
+          "step": 1
+        },
+        {
+          "id": "card-gap",
+          "type": "number",
+          "label": "Space between arranged cards",
+          "description": "Measured in canvas units. Applies when you arrange selected cards in a row, column or grid.",
+          "default": 48,
+          "min": 0,
+          "max": 512,
+          "integer": true,
+          "step": 1
+        },
+        {
+          "id": "grid-columns",
+          "type": "number",
+          "label": "Maximum grid columns",
+          "default": 3,
+          "min": 2,
+          "max": 12,
+          "integer": true,
+          "step": 1
+        },
+        {
+          "id": "grid-pattern",
+          "type": "select",
+          "label": "Grid reading direction",
+          "description": "Choose how Arrange in a grid fills each row. Alternate directions to follow a continuous path through the rows.",
+          "default": "rows",
+          "options": [
+            {
+              "value": "rows",
+              "label": "Left to right"
+            },
+            {
+              "value": "right",
+              "label": "Right to left"
+            },
+            {
+              "value": "snake",
+              "label": "Alternate, starting from the left"
+            },
+            {
+              "value": "snake-right",
+              "label": "Alternate, starting from the right"
+            }
+          ]
+        },
+        {
+          "id": "card-order",
+          "type": "select",
+          "label": "Order of arranged cards",
+          "description": "Use the current positions, reverse that order, or keep the order supplied by the selection.",
+          "default": "position",
+          "options": [
+            {
+              "value": "position",
+              "label": "Current positions"
+            },
+            {
+              "value": "reverse",
+              "label": "Reverse current positions"
+            },
+            {
+              "value": "selection",
+              "label": "Selection order"
+            }
+          ]
+        },
+        {
+          "id": "card-alignment",
+          "type": "select",
+          "label": "Alignment for different card sizes",
+          "default": "start",
+          "options": [
+            {
+              "value": "start",
+              "label": "Top and left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "Bottom and right"
+            }
+          ]
+        },
+        {
+          "id": "branch-placement",
+          "type": "select",
+          "label": "New connected copy",
+          "description": "Choose where the new copy joins other cards or shapes connected on that side. Existing items keep their order.",
+          "default": "last",
+          "options": [
+            {
+              "value": "last",
+              "label": "After the other items"
+            },
+            {
+              "value": "first",
+              "label": "Before the other items"
+            },
+            {
+              "value": "middle",
+              "label": "In the middle"
+            },
+            {
+              "value": "alternate",
+              "label": "Alternate between ends"
+            }
+          ]
+        },
+        {
+          "id": "branch-align",
+          "type": "select",
+          "label": "Align connected copies with the original",
+          "default": "center",
+          "options": [
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "start",
+              "label": "Top or left edge"
+            },
+            {
+              "value": "end",
+              "label": "Bottom or right edge"
+            }
+          ]
+        },
+        {
+          "id": "follow-order",
+          "type": "select",
+          "label": "Follow a connection",
+          "description": "When several connections leave the same side, choose one by its order in the document.",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "First connection"
+            },
+            {
+              "value": "middle",
+              "label": "Middle connection"
+            },
+            {
+              "value": "last",
+              "label": "Last connection"
+            }
+          ]
+        },
+        {
+          "id": "zoom-step",
+          "type": "number",
+          "label": "Zoom step (%)",
+          "default": 25,
+          "min": 5,
+          "max": 200,
+          "integer": true,
+          "step": 5
+        }
+      ]
+    },
+    "orchestration": {
+      "intent": "canvas",
+      "description": "Work with cards, notes, connections, placement and the toolbar on a Tenko canvas.",
+      "keywords": [
+        "canvas",
+        "canvas tools",
+        "canvas cards",
+        "connect cards",
+        "arrange nodes",
+        "canvas toolbar"
+      ],
+      "domains": [
+        "canvas",
+        "documents",
+        "navigation"
+      ]
+    }
+  }
+}

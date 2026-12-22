@@ -1,17 +1,23 @@
-# tenko.canvas
+# Canvas
 
-This is the editable Tenko interface for version 0.8.2. The release version comes from manifest.json.
+Arrange cards, connect ideas and draw on one canvas.
+
+Change the canvas menus and actions in `src/lib.rs` and the drawing toolbar and palette in `src/draw.rs`. Both ship in one component. Tenko keeps the document, the drawing data and undo history.
+
+Open **Settings → Core Plugins → Editors → Canvas** in a matching desktop build. Older builds can still show the separate packages.
+
+This is the editable Tenko interface for version 0.9.0. The release version comes from manifest.json.
 Tenko supplies the shared services and enforces each permission.
 
 ## Use this release
 
-Download tenko.canvas-0.8.2.tar.gz from Releases. Leave it compressed.
-In Tenko open Settings → Plugins → Install from download → Choose file. Review the plugin ID, version and access before confirming.
+Download tenko.canvas-0.9.0.tar.gz from Releases. Leave it compressed.
+In Tenko open Settings → Core Plugins → Install from download → Choose file. Review the plugin ID, version and access before confirming.
 If you already have the plugin, use its version controls in Settings. Keep your existing folder intact.
 
 ## Make a personal build
 
-1. In Settings → Plugins, open Manage → Source & builds for this version. Choose Download source or Create editable copy.
+1. In Settings → Core Plugins, open Manage → Source & builds for this version. Choose Download source or Create editable copy.
 2. Choose Open source folder. Edit there, or apply your changes from this tag to the matching guest files. Preserve the personal ID, project files and manifest identity Tenko created.
 3. Select Build & reload, review access and choose the personal copy. You can switch back to the original while keeping your files.
 4. To use Cartographer, choose Customize with Cartographer on the plugin card and review the proposed changes before building.

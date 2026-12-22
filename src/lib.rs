@@ -1,5 +1,8 @@
 //! The host supplies trusted action labels, validates current availability
 //! and acts only on the user's choice. This widget receives settings alone.
+//! The drawing toolbar is independently editable in draw.rs.
+mod draw;
+
 use serde_json::{json, Value};
 
 wit_bindgen::generate!({
@@ -82,7 +85,7 @@ fn row(nodes: &mut Vec<Value>, id: &str, tools: &[Tool], settings: &Value) {
     }
 }
 
-fn draw(settings: &Value) -> String {
+fn canvas_tools(settings: &Value) -> String {
     let mut nodes = vec![json!({
         "id": "canvas-workspace", "parent": null, "kind": "column", "props": {"gap": "small"}
     })];
@@ -252,7 +255,7 @@ fn connections(settings: &Value) -> String {
 
 // Right-click menus: empty space, a card, a backdrop, and a drawing or other
 // item. "shortcuts" stands for the right-click shortcuts chosen in Settings,
-// the same ones draw() gives older desktops, and "|" is a divider.
+// the same ones canvas_tools() gives older desktops, and "|" is a divider.
 const CANVAS_MENU: &[&str] = &["shortcuts", "|", "frame-all", "new-backdrop", "|", "canvas-settings"];
 const CARD_MENU: &[&str] = &[
     "shortcuts", "|", "edit-text", "bookmark", "rerender", "embed-new-child", "embed-link", "|", "delete",
@@ -292,7 +295,7 @@ fn arranged(table: &[&'static str], order: &str) -> Vec<&'static str> {
     entries
 }
 
-// The actions of one of draw()'s rows, in order.
+// The actions of one of canvas_tools()'s rows, in order.
 fn row_actions(workspace: &Value, row: &str) -> Vec<String> {
     let nodes = workspace["nodes"].as_array().map(Vec::as_slice).unwrap_or(&[]);
     nodes.iter()
@@ -362,9 +365,9 @@ fn library(nodes: &mut Vec<Value>) {
 }
 
 fn chrome(settings: &Value) -> String {
-    // The right-click shortcuts are read from draw(), so an edit there
+    // The right-click shortcuts are read from canvas_tools(), so an edit there
     // reaches older desktops and Canvas chrome alike.
-    let workspace: Value = serde_json::from_str(&draw(settings)).unwrap_or_default();
+    let workspace: Value = serde_json::from_str(&canvas_tools(settings)).unwrap_or_default();
     let canvas = row_actions(&workspace, "canvas-context");
     let selected = row_actions(&workspace, "selection-context");
     let order = settings["context-layout"].as_str().unwrap_or("shortcuts");
@@ -394,6 +397,9 @@ impl exports::nucleus::public_widget::widget::Guest for Plugin {
 
     fn render(_id: String, raw: String) -> Result<String, String> {
         let props: Value = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
+        if props["surface"] == "drawing" {
+            return draw::render(&props);
+        }
         if props["canvas"]["context"] == "connections" {
             if props["canvas"]["version"] != 1 { return Err("Unsupported connection request".into()); }
             return Ok(connections(&props["settings"]));
@@ -406,13 +412,13 @@ impl exports::nucleus::public_widget::widget::Guest for Plugin {
             if props["canvas"]["version"] != 1 { return Err("Unsupported chrome request".into()); }
             return Ok(chrome(&props["settings"]));
         }
-        Ok(draw(&props["settings"]))
+        Ok(canvas_tools(&props["settings"]))
     }
 
     fn on_event(_id: String, raw: String) -> Result<Option<String>, String> {
         let event: Value = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
         if event["type"] == "host-context" && event["resource"] == "settings" {
-            Ok(Some(draw(&event["values"])))
+            Ok(Some(canvas_tools(&event["values"])))
         } else {
             Ok(None)
         }

@@ -1,9 +1,26 @@
 {
   "id": "tenko.canvas",
   "name": "Canvas",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Arrange cards and connections, customize Canvas menus and set up the Draw toolbar, tool groups and menu timing.",
   "runtime": "wasm",
+  "activation": {
+    "fileExtensions": [
+      ".canvas"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings",
+      "document"
+    ],
+    "optional": [
+      "undo",
+      "history",
+      "metadata",
+      "index"
+    ]
+  },
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
   "capabilities": {},

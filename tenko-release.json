@@ -1,7 +1,7 @@
 {
   "schema": "tenko.public-plugin/v1",
   "id": "tenko.canvas",
-  "tag": "v0.9.0",
+  "tag": "v0.9.1",
   "files": [
     {
       "path": ".gitattributes",
@@ -26,12 +26,12 @@
     {
       "path": "README.md",
       "bytes": 2611,
-      "sha256": "43df303f3427b50e87c5476d731b92d065a0413bf05fff3222f1ca7a20914919"
+      "sha256": "1aa4fc00b6b8da48e24a2a3d0f9647ddce1e45b7ddb8312461df62eb1cb0be7e"
     },
     {
       "path": "manifest.json",
-      "bytes": 12979,
-      "sha256": "627ae06445efb3acff6948d63fd3d3df915d36fbe59545378941e790fa55afee"
+      "bytes": 13216,
+      "sha256": "760c82495ab5b4bf1093540cc636d911724c5183c8652aa889f06b3b93c5f9ad"
     },
     {
       "path": "src/draw.rs",
@@ -56,14 +56,14 @@
   ],
   "assets": [
     {
-      "path": "f6d5edbbc9e9506d7c00e8120593b48fbffd3f1e129f5501170f791b043dc24e.json",
-      "bytes": 55217,
-      "sha256": "f6d5edbbc9e9506d7c00e8120593b48fbffd3f1e129f5501170f791b043dc24e"
+      "path": "7f54f6664a2d8e7016530c2535af82faa8b6b49340328931c98435227df5d0f9.json",
+      "bytes": 55495,
+      "sha256": "7f54f6664a2d8e7016530c2535af82faa8b6b49340328931c98435227df5d0f9"
     },
     {
-      "path": "tenko.canvas-0.9.0.tar.gz",
-      "bytes": 79469,
-      "sha256": "d86fdb271027d7da84140ceec9d3d7d0e10588a16ef82e144de9cc409323da88"
+      "path": "tenko.canvas-0.9.1.tar.gz",
+      "bytes": 79565,
+      "sha256": "817650e7460d2a46ac16ea4b5e64a4da299a83b5abc54d2d173f7315ff6e957a"
     }
   ]
 }
